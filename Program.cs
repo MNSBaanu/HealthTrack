@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.HttpOverrides;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -60,6 +61,13 @@ builder.Services.ConfigureApplicationCookie(options =>
         }
     };
 });
+// Render's proxy terminates TLS; take the client IP and scheme from the header it appends.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 builder.Services.AddAntiforgery(options => options.HeaderName = "RequestVerificationToken");
 builder.Services.AddHttpClient<ChatAiClient>(client => client.Timeout = TimeSpan.FromSeconds(15));
 // Limits chatbot and sign-in requests to slow down abuse and password guessing.
@@ -97,7 +105,7 @@ builder.Services.AddHostedService<WeeklyReportWorker>();
 
 var app = builder.Build();
 
-// Apply pending migrations, load saved security settings and seed roles and default accounts.
+// Apply pending migrations, load saved security settings and seed roles and the initial admin account.
 using (var scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<HealthTrackDbContext>().Database.Migrate();
@@ -107,6 +115,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure the HTTP request pipeline.
+app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

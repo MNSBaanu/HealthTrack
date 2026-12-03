@@ -121,7 +121,9 @@ The app runs from the `Dockerfile` on Render's free web service, with the databa
    | `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password`, `Email__FromAddress` | SMTP settings (optional) |
    | `Email__SiteUrl` | the Render URL, e.g. `https://healthtrack.onrender.com` |
 
-4. Deploy. Migrations run on startup, and data protection keys are stored in the database so encrypted data and logins survive redeploys.
+4. Deploy. Migrations run on startup, and data protection keys are stored in the database so encrypted data and logins survive redeploys. The keys are stored unencrypted in the same database, so protect database backups and credentials as carefully as the data itself.
+
+The container runs in the `Asia/Colombo` time zone (`TZ` in the `Dockerfile`) so stored local times match `Appointments:TimeZoneId`. Change both together if you deploy for another region.
 
 Free tiers sleep when idle: the first request after a quiet period can take up to a minute while the Render service and the database wake up.
 

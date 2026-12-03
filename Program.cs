@@ -26,7 +26,7 @@ builder.Services.AddScoped<IAuditService, AuditService>();
 builder.Services.AddDbContext<HealthTrackDbContext>((services, options) => options
     .UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
     .AddInterceptors(services.GetRequiredService<AuditSaveChangesInterceptor>()));
-builder.Services.AddDataProtection().PersistKeysToDbContext<HealthTrackDbContext>();
+builder.Services.AddDataProtection().SetApplicationName("HealthTrack").PersistKeysToDbContext<HealthTrackDbContext>();
 // ASP.NET Core Identity: unique emails, password rules and account lockout after failed sign-ins.
 builder.Services.AddIdentity<Person, IdentityRole>(options =>
     {

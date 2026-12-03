@@ -18,7 +18,7 @@ author: MNS Baanu
 
 ## Tech stack
 - ASP.NET Core 8 MVC, ASP.NET Core Identity
-- EF Core 8 with SQL Server
+- EF Core 8 with PostgreSQL (Npgsql)
 - MailKit (email), QuestPDF and ClosedXML (reports), QRCoder
 - xUnit tests in `Tests/`
 
@@ -39,11 +39,12 @@ author: MNS Baanu
 On startup the app applies migrations, loads saved security settings and seeds roles and the Admin account from `AdminAccount:*` config. Sensitive fields are encrypted with ASP.NET Core Data Protection, whose keys are stored in the `DataProtectionKeys` table.
 
 ## Deployment
-Docker on Render (free web service) with the Azure SQL Database free offer. Config comes from environment variables (`ConnectionStrings__DefaultConnection`, `AdminAccount__*`, `Email__*`). Steps are in [[README]].
+Docker on Render (free web service) with a free Neon PostgreSQL database. Config comes from environment variables (`ConnectionStrings__DefaultConnection`, `AdminAccount__*`, `Email__*`). Steps are in [[README]].
 
 ## Open issues
 - [ ] Docker image not yet built locally (Docker Desktop was not running)
-- [ ] First Render + Azure SQL deploy not done yet
+- [ ] First Render + Neon deploy not done yet
 
 ## Log
 - 2026-12-03: Added Dockerfile, stored Data Protection keys in the database, and documented free Render + Azure SQL deployment.
+- 2026-12-03: Switched database from SQL Server to PostgreSQL for free hosting on Neon; migrations rebuilt as a single InitialCreate.

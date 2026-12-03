@@ -1,7 +1,7 @@
 using System.Data;
 using HealthTrack.Models;
 using HealthTrack.Models.Data;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 using Microsoft.EntityFrameworkCore;
 
 namespace HealthTrack.Services;
@@ -71,8 +71,8 @@ public class AppointmentBookingService(HealthTrackDbContext context, TimeProvide
     }
 
     private static bool IsBookingConflict(Exception exception) =>
-        exception is SqlException { Number: 1205 or 2601 or 2627 }
-        || exception is DbUpdateException { InnerException: SqlException { Number: 1205 or 2601 or 2627 } };
+        exception is PostgresException { SqlState: "40P01" or "40001" or "23505" }
+        || exception is DbUpdateException { InnerException: PostgresException { SqlState: "40P01" or "40001" or "23505" } };
 
     public async Task<(bool Success, string? Error)> RescheduleClientAppointmentAsync(string clientId, int appointmentId, int newSlotId)
     {

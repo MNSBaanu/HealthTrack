@@ -9,6 +9,7 @@ using HealthTrack.Models.Data;
 using HealthTrack.Services;
 using QuestPDF.Infrastructure;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 
@@ -21,9 +22,9 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<AuditSaveChangesInterceptor>();
 builder.Services.AddScoped<IAuditService, AuditService>();
-// SQL Server database via Entity Framework Core.
+// PostgreSQL database via Entity Framework Core.
 builder.Services.AddDbContext<HealthTrackDbContext>((services, options) => options
-    .UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+    .UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
     .AddInterceptors(services.GetRequiredService<AuditSaveChangesInterceptor>()));
 builder.Services.AddDataProtection().PersistKeysToDbContext<HealthTrackDbContext>();
 // ASP.NET Core Identity: unique emails, password rules and account lockout after failed sign-ins.

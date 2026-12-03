@@ -881,7 +881,7 @@ namespace HealthTrack.Controllers
             }
             IdentityResult result;
             try { result = await UserManager.DeleteAsync(user); }
-            catch (DbUpdateException ex) when (ex.InnerException is Microsoft.Data.SqlClient.SqlException { Number: 547 })
+            catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23503" })
             {
                 Context.ChangeTracker.Clear();
                 return "This account has linked records. Remove its current assignments or retain the account for existing consultations.";

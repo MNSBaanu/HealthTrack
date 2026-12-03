@@ -5,7 +5,7 @@ using HealthTrack.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 namespace HealthTrack.Controllers;
 
@@ -98,7 +98,7 @@ public class ClientPlansController : ClientBaseController
         else if (!completed && check != null)
             Context.WorkoutPlanCompletions.Remove(check);
         try { await Context.SaveChangesAsync(); }
-        catch (DbUpdateException exception) when (completed && exception.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException exception) when (completed && exception.InnerException is PostgresException { SqlState: "23505" })
         {
             // Another request already saved the same daily completion.
         }

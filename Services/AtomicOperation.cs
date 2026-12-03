@@ -29,7 +29,7 @@ public sealed class AtomicOperation : IAsyncDisposable
     // Commits the work.
     public async Task CommitAsync()
     {
-        // SQL Server savepoints need no release command.
+        // Savepoints need no release command.
         if (_savepoint == null) await _transaction.CommitAsync();
         _committed = true;
     }

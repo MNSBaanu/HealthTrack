@@ -272,7 +272,7 @@ namespace HealthTrack.Controllers
             {
                 await Context.SaveChangesAsync();
             }
-            catch (DbUpdateException exception) when (exception.InnerException is Microsoft.Data.SqlClient.SqlException { Number: 2601 or 2627 })
+            catch (DbUpdateException exception) when (exception.InnerException is Npgsql.PostgresException { SqlState: "23505" })
             {
                 TempData["Error"] = "This client already has a check-in waiting for an answer.";
                 return RedirectToAction(nameof(ClientDetails), new { id = clientId });

@@ -2,7 +2,7 @@ using HealthTrack.Models;
 using HealthTrack.Models.Data;
 using HealthTrack.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 namespace HealthTrack.Services;
 
@@ -392,12 +392,12 @@ public class TrainerScheduleService : ITrainerScheduleService
     }
 
     private static bool IsApprovalConflict(Exception exception) =>
-        exception is Microsoft.Data.SqlClient.SqlException { Number: 1205 or 2601 or 2627 }
-        || exception is DbUpdateException { InnerException: Microsoft.Data.SqlClient.SqlException { Number: 1205 or 2601 or 2627 } };
+        exception is Npgsql.PostgresException { SqlState: "40P01" or "40001" or "23505" }
+        || exception is DbUpdateException { InnerException: Npgsql.PostgresException { SqlState: "40P01" or "40001" or "23505" } };
 
     private static bool IsCancellationConflict(Exception exception) =>
-        exception is Microsoft.Data.SqlClient.SqlException { Number: 1205 or 2601 or 2627 }
-        || exception is DbUpdateException { InnerException: Microsoft.Data.SqlClient.SqlException { Number: 1205 or 2601 or 2627 } };
+        exception is Npgsql.PostgresException { SqlState: "40P01" or "40001" or "23505" }
+        || exception is DbUpdateException { InnerException: Npgsql.PostgresException { SqlState: "40P01" or "40001" or "23505" } };
 
     public async Task<(bool Success, string? Error)> RescheduleAppointmentAsync(string trainerId, int appointmentId, int newSlotId)
     {
@@ -563,6 +563,6 @@ public class TrainerScheduleService : ITrainerScheduleService
     }
 
     private static bool IsRescheduleConflict(Exception exception) =>
-        exception is Microsoft.Data.SqlClient.SqlException { Number: 1205 or 2601 or 2627 }
-        || exception is DbUpdateException { InnerException: Microsoft.Data.SqlClient.SqlException { Number: 1205 or 2601 or 2627 } };
+        exception is Npgsql.PostgresException { SqlState: "40P01" or "40001" or "23505" }
+        || exception is DbUpdateException { InnerException: Npgsql.PostgresException { SqlState: "40P01" or "40001" or "23505" } };
 }

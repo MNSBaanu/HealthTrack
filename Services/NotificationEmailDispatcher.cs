@@ -1,6 +1,6 @@
 using HealthTrack.Models.Data;
 using HealthTrack.Models;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 using Microsoft.EntityFrameworkCore;
 
 namespace HealthTrack.Services;
@@ -23,7 +23,7 @@ public class NotificationEmailDispatcher(HealthTrackDbContext context, IMailSend
         {
             context.NotificationEmails.AddRange(recovered);
             try { await context.SaveChangesAsync(cancellationToken); }
-            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23505" })
             {
                 foreach (var job in recovered) context.Entry(job).State = EntityState.Detached;
             }

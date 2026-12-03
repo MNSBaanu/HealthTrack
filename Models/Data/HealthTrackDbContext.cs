@@ -50,12 +50,12 @@ namespace HealthTrack.Models.Data
         {
             base.OnModelCreating(builder);
             var encrypted = new EncryptedStringConverter(_protector);
-            builder.Entity<Client>().Property(c => c.FitnessGoal).HasConversion(encrypted).HasColumnType("nvarchar(max)");
-            builder.Entity<Appointment>().Property(a => a.Notes).HasConversion(encrypted).HasColumnType("nvarchar(max)");
-            builder.Entity<WeeklyCheckIn>().Property(c => c.Note).HasConversion(encrypted).HasColumnType("nvarchar(max)");
-            builder.Entity<WeeklyCheckIn>().Property(c => c.Comment).HasConversion(encrypted).HasColumnType("nvarchar(max)");
-            builder.Entity<TrainerFeedback>().Property(f => f.Comments).HasConversion(encrypted).HasColumnType("nvarchar(max)");
-            builder.Entity<TrainerFeedback>().Property(f => f.ClientReply).HasConversion(encrypted).HasColumnType("nvarchar(max)");
+            builder.Entity<Client>().Property(c => c.FitnessGoal).HasConversion(encrypted).HasColumnType("text");
+            builder.Entity<Appointment>().Property(a => a.Notes).HasConversion(encrypted).HasColumnType("text");
+            builder.Entity<WeeklyCheckIn>().Property(c => c.Note).HasConversion(encrypted).HasColumnType("text");
+            builder.Entity<WeeklyCheckIn>().Property(c => c.Comment).HasConversion(encrypted).HasColumnType("text");
+            builder.Entity<TrainerFeedback>().Property(f => f.Comments).HasConversion(encrypted).HasColumnType("text");
+            builder.Entity<TrainerFeedback>().Property(f => f.ClientReply).HasConversion(encrypted).HasColumnType("text");
             builder.Entity<SystemSettings>().Property(s => s.Id).ValueGeneratedNever();
             builder.Entity<Notification>().HasOne(n => n.AdminBroadcast).WithMany(b => b.Notifications)
                 .HasForeignKey(n => n.AdminBroadcastId).OnDelete(DeleteBehavior.SetNull);
@@ -77,12 +77,12 @@ namespace HealthTrack.Models.Data
                 .HasForeignKey(a => a.TrainerId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<ClientTrainerAssignment>().Property(a => a.RowVersion).IsRowVersion();
 
-            builder.Entity<TrainerRequest>().Property(r => r.Note).HasConversion(encrypted).HasColumnType("nvarchar(max)");
+            builder.Entity<TrainerRequest>().Property(r => r.Note).HasConversion(encrypted).HasColumnType("text");
             builder.Entity<TrainerRequest>().HasOne(r => r.Client).WithMany()
                 .HasForeignKey(r => r.ClientId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<TrainerRequest>().HasOne(r => r.PreferredTrainer).WithMany()
                 .HasForeignKey(r => r.PreferredTrainerId).OnDelete(DeleteBehavior.NoAction);
-            builder.Entity<TrainerRequest>().HasIndex(r => r.ClientId).IsUnique().HasFilter("[Status] = 0");
+            builder.Entity<TrainerRequest>().HasIndex(r => r.ClientId).IsUnique().HasFilter("\"Status\" = 0");
             builder.Entity<TrainerRequest>().HasIndex(r => new { r.Status, r.CreatedAtUtc });
 
             builder.Entity<ConsultationProvider>().HasOne(p => p.Person).WithMany()

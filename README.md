@@ -38,7 +38,7 @@ Appointment reminders are also pending. Existing reminders are generated when a 
 | --- | --- |
 | Application | ASP.NET Core MVC, C#, .NET 8 |
 | Authentication | ASP.NET Core Identity |
-| Database | SQL Server / SQL Server LocalDB |
+| Database | PostgreSQL |
 | Data access | Entity Framework Core 8 |
 | PDF exports | QuestPDF |
 | Frontend | Razor views, CSS, JavaScript, Chart.js |
@@ -46,7 +46,7 @@ Appointment reminders are also pending. Existing reminders are generated when a 
 ## Requirements
 
 - .NET 8 SDK, or a compatible SDK capable of building `net8.0` projects.
-- SQL Server or SQL Server Express LocalDB.
+- PostgreSQL 14 or later (local install, or a free Neon database).
 - Visual Studio 2022 with the ASP.NET and web development workload, or an editor with .NET CLI support.
 - Internet access for the initial NuGet package restore and CDN-hosted frontend assets.
 
@@ -65,11 +65,11 @@ Use `main` for the merged project. To work on the Client/Admin branch:
 git switch Baanu
 ```
 
-### 2. Configure SQL Server
+### 2. Configure PostgreSQL
 
-The default connection in `appsettings.json` uses `(localdb)\MSSQLLocalDB` and the database `HealthTrackDB`.
+The default connection in `appsettings.json` points to a local PostgreSQL server on `localhost:5432` with the database `healthtrack`.
 
-For a different SQL Server instance, create an optional local configuration file:
+For a different server or password, create an optional local configuration file:
 
 ```powershell
 New-Item -Path appsettings.Local.json -ItemType File
@@ -80,14 +80,14 @@ Update `ConnectionStrings:DefaultConnection` in `appsettings.Local.json`. For ex
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=YOUR-PC-NAME\\SQLEXPRESS;Database=HealthTrackDB;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Host=localhost;Port=5432;Database=healthtrack;Username=postgres;Password=YOUR-PASSWORD"
   }
 }
 ```
 
-`appsettings.Local.json` is loaded after the standard configuration and is ignored by Git. Keep machine-specific settings and credentials in that file. The example above uses Windows authentication and trusts the server certificate for local development.
+`appsettings.Local.json` is loaded after the standard configuration and is ignored by Git. Keep machine-specific settings and credentials in that file.
 
-The SQL Server instance must be running. The account used by the connection needs permission to create the database and apply schema migrations.
+The PostgreSQL server must be running. The account used by the connection needs permission to create the database and apply schema migrations.
 
 ### 3. Restore and run
 
@@ -106,17 +106,17 @@ On startup, the application automatically applies the checked-in EF Core migrati
 
 Alternatively, open `HealthTrack.sln` in Visual Studio, select the root HealthTrack project, and run the HealthTrack launch profile.
 
-## Deploy for free (Render + Azure SQL)
+## Deploy for free (Render + Neon)
 
-The app runs from the `Dockerfile` on Render's free web service, with the database on the Azure SQL Database free offer.
+The app runs from the `Dockerfile` on Render's free web service, with the database on Neon's free PostgreSQL plan (no card, does not expire).
 
-1. **Azure SQL:** in the Azure portal, create an Azure SQL Database and choose **Apply offer** on the free offer banner. Set **Behavior when free limit is reached** to **Auto-pause the database until next month** so it never bills. Use SQL authentication. Under the server's **Networking**, allow public access and tick **Allow Azure services and resources to access this server**, then add the rule `0.0.0.0`–`255.255.255.255` (Render free has no fixed outbound IPs).
+1. **Neon:** sign up at neon.tech, create a project in a region near your Render region, and copy the host, database, user and password from **Connect**.
 2. **Render:** create a **Web Service** from this GitHub repo, runtime **Docker**, instance type **Free**.
 3. **Environment variables** on Render:
 
    | Key | Value |
    | --- | --- |
-   | `ConnectionStrings__DefaultConnection` | `Server=tcp:<server>.database.windows.net,1433;Database=<db>;User Id=<user>;Password=<password>;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;` |
+   | `ConnectionStrings__DefaultConnection` | `Host=<host>.neon.tech;Database=<db>;Username=<user>;Password=<password>;SSL Mode=Require;Timeout=60` |
    | `AdminAccount__Email` / `AdminAccount__Password` / `AdminAccount__Name` | initial Admin account |
    | `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password`, `Email__FromAddress` | SMTP settings (optional) |
    | `Email__SiteUrl` | the Render URL, e.g. `https://healthtrack.onrender.com` |
@@ -166,7 +166,7 @@ Agree on Trainer identity, Client–Trainer relationships, plan assignments, app
 
 ## Troubleshooting
 
-- **Database connection fails:** Check the SQL Server instance name, service status, authentication, and database permissions in the effective local connection string.
+- **Database connection fails:** Check the PostgreSQL host, port, service status, authentication, and database permissions in the effective local connection string.
 - **HTTPS certificate warning:** Run `dotnet dev-certs https --trust` and restart the browser/application.
 - **Admin login fails:** Confirm the configured email and whether that account was already created in the database. Seeding does not update existing passwords.
 - **Charts do not load:** Check access to the CDN assets and the browser console.

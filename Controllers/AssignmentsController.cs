@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 using Microsoft.EntityFrameworkCore;
 
 namespace HealthTrack.Controllers;
@@ -115,7 +115,7 @@ public class AssignmentsController(HealthTrackDbContext context, UserManager<Per
         {
             try { await Context.SaveChangesAsync(); }
             catch (DbUpdateConcurrencyException) { return Changed(form.ClientId); }
-            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 or 547 })
+            catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23505" or "23503" })
             { return Changed(form.ClientId); }
             await TrainerHandover.MoveClientAsync(Context, client.Id, trainer.Id);
             await operation.CommitAsync();

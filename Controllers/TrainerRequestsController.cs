@@ -5,7 +5,7 @@ using HealthTrack.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 using Microsoft.EntityFrameworkCore;
 
 namespace HealthTrack.Controllers;
@@ -54,7 +54,7 @@ public class TrainerRequestsController(HealthTrackDbContext context, UserManager
             Note = form.Note, CreatedAtUtc = clock.GetUtcNow().UtcDateTime
         });
         try { await Context.SaveChangesAsync(); }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23505" })
         {
             ModelState.AddModelError(string.Empty, AlreadyPending);
             return View(await LoadPage(form));

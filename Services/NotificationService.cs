@@ -1,7 +1,7 @@
 using HealthTrack.Models;
 using HealthTrack.Models.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 namespace HealthTrack.Services
 {
@@ -150,7 +150,7 @@ namespace HealthTrack.Services
             // The dashboard and the background worker can run this at the same time, so one waits for the other.
             await using var transaction = await _context.Database.BeginTransactionAsync();
             await _context.Database.ExecuteSqlInterpolatedAsync(
-                $"EXEC sp_getapplock @Resource = {"DailyReminders:" + clientId}, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000");
+                $"SELECT pg_advisory_xact_lock(hashtext({"DailyReminders:" + clientId}))");
             // Match on the message so unrelated notifications of the same type (e.g. a
             // trainer's message) never suppress a reminder.
             var remindedToday = await _context.Notifications
@@ -210,7 +210,7 @@ namespace HealthTrack.Services
             {
                 try { await SynchronizeAppointmentRemindersAsync(clientId); return; }
                 catch (DbUpdateException exception) when (attempt == 0
-                    && exception.InnerException is SqlException { Number: 2601 or 2627 })
+                    && exception.InnerException is PostgresException { SqlState: "23505" })
                 {
                     foreach (var entry in _context.ChangeTracker.Entries<Notification>().ToList())
                         entry.State = EntityState.Detached;

@@ -106,6 +106,25 @@ On startup, the application automatically applies the checked-in EF Core migrati
 
 Alternatively, open `HealthTrack.sln` in Visual Studio, select the root HealthTrack project, and run the HealthTrack launch profile.
 
+## Deploy for free (Render + Azure SQL)
+
+The app runs from the `Dockerfile` on Render's free web service, with the database on the Azure SQL Database free offer.
+
+1. **Azure SQL:** in the Azure portal, create an Azure SQL Database and choose **Apply offer** on the free offer banner. Set **Behavior when free limit is reached** to **Auto-pause the database until next month** so it never bills. Use SQL authentication. Under the server's **Networking**, allow public access and tick **Allow Azure services and resources to access this server**, then add the rule `0.0.0.0`–`255.255.255.255` (Render free has no fixed outbound IPs).
+2. **Render:** create a **Web Service** from this GitHub repo, runtime **Docker**, instance type **Free**.
+3. **Environment variables** on Render:
+
+   | Key | Value |
+   | --- | --- |
+   | `ConnectionStrings__DefaultConnection` | `Server=tcp:<server>.database.windows.net,1433;Database=<db>;User Id=<user>;Password=<password>;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;` |
+   | `AdminAccount__Email` / `AdminAccount__Password` / `AdminAccount__Name` | initial Admin account |
+   | `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password`, `Email__FromAddress` | SMTP settings (optional) |
+   | `Email__SiteUrl` | the Render URL, e.g. `https://healthtrack.onrender.com` |
+
+4. Deploy. Migrations run on startup, and data protection keys are stored in the database so encrypted data and logins survive redeploys.
+
+Free tiers sleep when idle: the first request after a quiet period can take up to a minute while the Render service and the database wake up.
+
 ## First login
 
 No Admin account is seeded until you set a password. Add this to `appsettings.Local.json` (git-ignored) before the first run:

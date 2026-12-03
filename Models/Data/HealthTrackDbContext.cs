@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace HealthTrack.Models.Data
 {
     // Entity Framework database context for HealthTrack, including the Identity tables.
-    public class HealthTrackDbContext : IdentityDbContext<Person>
+    public class HealthTrackDbContext : IdentityDbContext<Person>, IDataProtectionKeyContext
     {
         private readonly IDataProtector _protector;
 
@@ -27,6 +28,7 @@ namespace HealthTrack.Models.Data
         public DbSet<NotificationEmail> NotificationEmails { get; set; }
         public DbSet<ChatQuestion> ChatQuestions { get; set; }
         public DbSet<AuditLog> AuditLogs { get; set; }
+        public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
         public DbSet<ConsultationProvider> ConsultationProviders { get; set; }
         public DbSet<AvailabilitySlot> AvailabilitySlots { get; set; }
         public DbSet<Appointment> Appointments { get; set; }

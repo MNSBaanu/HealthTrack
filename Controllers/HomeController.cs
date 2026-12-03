@@ -18,14 +18,14 @@ namespace HealthTrack.Controllers
             _userManager = userManager;
         }
 
-        // Redirects signed-in users to their dashboard and others to sign-in.
+        // Redirects signed-in users to their dashboard and shows the landing page to others.
         public IActionResult Index()
         {
             if (User.Identity?.IsAuthenticated == true)
             {
                 return RedirectToAction(nameof(Dashboard));
             }
-            return RedirectToAction("Login", "Account");
+            return View();
         }
 
         // Redirects to the dashboard controller that matches the user's role.

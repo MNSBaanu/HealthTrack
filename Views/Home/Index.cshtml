@@ -9,100 +9,197 @@
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
 </head>
 <body class="ht-landing">
-    <header class="lp-nav">
-        <a class="ht-wordmark" asp-controller="Home" asp-action="Index"><span class="dot"></span>Health<em>Track</em></a>
-        <nav class="lp-nav-links">
-            <a href="#roles">Roles</a>
-            <a href="#how">How it works</a>
-            <a class="lp-btn lp-btn-ghost" asp-controller="Account" asp-action="Login">Sign in</a>
-        </nav>
+    <header class="lp-header">
+        <div class="lp-nav">
+            <a class="ht-wordmark" asp-controller="Home" asp-action="Index"><span class="dot"></span>Health<em>Track</em></a>
+            <nav class="lp-nav-links">
+                <a href="#roles">Roles</a>
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="#faq">FAQ</a>
+                <a class="lp-btn lp-btn-ghost" asp-controller="Account" asp-action="Login">Sign in</a>
+            </nav>
+        </div>
     </header>
 
-    <section class="lp-hero">
-        <div class="lp-hero-text">
-            <span class="lp-eyebrow">Fitness &middot; Nutrition &middot; Progress</span>
-            <h1>One journal for clients, trainers <em>and the people who run it.</em></h1>
-            <p>HealthTrack brings workouts, meals, health measurements, plans and appointments together, with a view built for each role.</p>
+    <main>
+        <section class="lp-hero">
+            <div class="lp-hero-text">
+                <span class="lp-eyebrow"><span class="lp-pulse"></span>Fitness &middot; Nutrition &middot; Progress</span>
+                <h1>One journal for clients, trainers <em>and the people who run it.</em></h1>
+                <p>HealthTrack brings workouts, meals, health measurements, plans and appointments together, with a view built for each role.</p>
+                <div class="lp-actions">
+                    <a class="lp-btn lp-btn-primary" asp-controller="Account" asp-action="Register">Start your journal <i class="icon-arrow-right"></i></a>
+                    <a class="lp-btn lp-btn-light" asp-controller="Account" asp-action="Login">I already have an account</a>
+                </div>
+                <ul class="lp-trust">
+                    <li><i class="icon-lock"></i>Encrypted health data</li>
+                    <li><i class="icon-shield-check"></i>Two-factor sign-in</li>
+                    <li><i class="icon-download"></i>PDF &amp; CSV export</li>
+                </ul>
+            </div>
+
+            <div class="lp-hero-visual" aria-hidden="true">
+                <div class="lp-hero-card">
+                    <div class="lp-card-head">
+                        <span>This week</span>
+                        <span class="lp-chip"><i class="icon-trending-up"></i>On track</span>
+                    </div>
+                    <div class="lp-bars">
+                        <span style="--h: 45%"><b>M</b></span>
+                        <span style="--h: 70%"><b>T</b></span>
+                        <span style="--h: 30%"><b>W</b></span>
+                        <span style="--h: 85%"><b>T</b></span>
+                        <span style="--h: 60%"><b>F</b></span>
+                        <span class="is-today" style="--h: 95%"><b>S</b></span>
+                        <span style="--h: 15%"><b>S</b></span>
+                    </div>
+                    <div class="lp-stat-grid">
+                        <div class="lp-stat"><i class="icon-scale"></i><div><strong>72.4 kg</strong><span>&minus;1.8 kg this month</span></div></div>
+                        <div class="lp-stat"><i class="icon-dumbbell"></i><div><strong>4 of 5</strong><span>Workouts done</span></div></div>
+                        <div class="lp-stat"><i class="icon-utensils"></i><div><strong>1,920 kcal</strong><span>Logged today</span></div></div>
+                        <div class="lp-stat"><i class="icon-calendar-check"></i><div><strong>Thu, 10:30</strong><span>Next session</span></div></div>
+                    </div>
+                </div>
+                <div class="lp-float lp-float-top"><i class="icon-message-square-text"></i><div><strong>Trainer feedback</strong><span>Great week, add one rest day.</span></div></div>
+                <div class="lp-float lp-float-bottom"><i class="icon-trophy"></i><div><strong>7-day streak</strong><span>Achievement unlocked</span></div></div>
+            </div>
+        </section>
+
+        <section class="lp-band" aria-label="Highlights">
+            <div><strong>3</strong><span>roles, one sign-in</span></div>
+            <div><strong>5</strong><span>kinds of health records</span></div>
+            <div><strong>24/7</strong><span>reminders and notifications</span></div>
+            <div><strong>100%</strong><span>your data, exportable</span></div>
+        </section>
+
+        <section class="lp-roles lp-reveal" id="roles">
+            <span class="lp-kicker">Roles</span>
+            <h2>Built around three roles</h2>
+            <p class="lp-sub">Everyone signs in at the same place and lands on the dashboard for their role.</p>
+            <div class="lp-role-grid">
+                <article class="lp-role lp-role-client">
+                    <div class="lp-role-icon"><i class="icon-heart-pulse"></i></div>
+                    <h3>Client</h3>
+                    <p>Keep a personal health journal and follow the plans your trainer sets.</p>
+                    <ul>
+                        <li>Log workouts, meals and weight</li>
+                        <li>Track BMI and progress with charts</li>
+                        <li>Follow assigned workout and diet plans</li>
+                        <li>Book consultations and get reminders</li>
+                        <li>Export your data as PDF or CSV</li>
+                    </ul>
+                    <a class="lp-role-link" asp-controller="Account" asp-action="Register">Create a client account <i class="icon-arrow-right"></i></a>
+                </article>
+                <article class="lp-role lp-role-trainer">
+                    <div class="lp-role-icon"><i class="icon-dumbbell"></i></div>
+                    <h3>Trainer</h3>
+                    <p>Coach assigned clients with plans, sessions and feedback.</p>
+                    <ul>
+                        <li>Build workout and diet plans</li>
+                        <li>Publish availability and manage appointments</li>
+                        <li>Review weekly check-ins and give feedback</li>
+                        <li>Accept or decline client requests</li>
+                        <li>See client progress reports</li>
+                    </ul>
+                    <a class="lp-role-link" asp-controller="Account" asp-action="Login">Trainer sign in <i class="icon-arrow-right"></i></a>
+                </article>
+                <article class="lp-role lp-role-admin">
+                    <div class="lp-role-icon"><i class="icon-shield-check"></i></div>
+                    <h3>Admin</h3>
+                    <p>Run the platform, its people and its security settings.</p>
+                    <ul>
+                        <li>Manage clients, trainers and admins</li>
+                        <li>Assign clients to trainers</li>
+                        <li>Send and schedule broadcasts</li>
+                        <li>Activity, engagement and audit reports</li>
+                        <li>Lockout and security settings</li>
+                    </ul>
+                    <a class="lp-role-link" asp-controller="Account" asp-action="Login">Admin sign in <i class="icon-arrow-right"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="lp-features lp-reveal" id="features">
+            <span class="lp-kicker">Features</span>
+            <h2>Everything in one place</h2>
+            <p class="lp-sub">No spreadsheets, no scattered notes. Plans, logs and conversations stay connected.</p>
+            <div class="lp-feature-grid">
+                <div class="lp-feature"><i class="icon-chart-bar"></i><h3>Progress charts</h3><p>Weight, BMI, workouts and calories over time, at a glance.</p></div>
+                <div class="lp-feature"><i class="icon-list-checks"></i><h3>Assigned plans</h3><p>Workout and diet plans from your trainer, ticked off day by day.</p></div>
+                <div class="lp-feature"><i class="icon-calendar-days"></i><h3>Appointments</h3><p>Book, reschedule and rate sessions from published availability.</p></div>
+                <div class="lp-feature"><i class="icon-bell-ring"></i><h3>Reminders</h3><p>Nudges for workouts, meals, check-ins and upcoming sessions.</p></div>
+                <div class="lp-feature"><i class="icon-clipboard-check"></i><h3>Weekly check-ins</h3><p>Clients report in, trainers reply with feedback that sticks.</p></div>
+                <div class="lp-feature"><i class="icon-file-text"></i><h3>Reports &amp; exports</h3><p>PDF and CSV reports for clients, trainers and admins.</p></div>
+            </div>
+        </section>
+
+        <section class="lp-how lp-reveal" id="how">
+            <span class="lp-kicker">How it works</span>
+            <h2>From sign-up to results in four steps</h2>
+            <ol class="lp-steps">
+                <li><span>1</span><div><strong>Sign up as a client</strong><p>Add your weight, height and fitness goal.</p></div></li>
+                <li><span>2</span><div><strong>Get matched with a trainer</strong><p>An admin assigns you, or you send a request.</p></div></li>
+                <li><span>3</span><div><strong>Follow your plan</strong><p>Log workouts and meals against the plan each day.</p></div></li>
+                <li><span>4</span><div><strong>See your progress</strong><p>Charts, check-ins and feedback keep you on track.</p></div></li>
+            </ol>
+        </section>
+
+        <section class="lp-security lp-reveal">
+            <div>
+                <span class="lp-kicker">Privacy</span>
+                <h2>Your health data stays yours</h2>
+                <p>Sensitive fields are encrypted at rest, every account is protected by role-based access, and you can export or delete your data whenever you like.</p>
+            </div>
+            <ul>
+                <li><i class="icon-lock"></i><div><strong>Encryption at rest</strong><span>Health notes and personal details are stored encrypted.</span></div></li>
+                <li><i class="icon-key-round"></i><div><strong>Two-factor authentication</strong><span>Add an authenticator app for an extra layer.</span></div></li>
+                <li><i class="icon-history"></i><div><strong>Audit log &amp; lockout</strong><span>Admins see sign-in history and failed attempts.</span></div></li>
+            </ul>
+        </section>
+
+        <section class="lp-faq lp-reveal" id="faq">
+            <span class="lp-kicker">FAQ</span>
+            <h2>Questions, answered</h2>
+            <div class="lp-faq-list">
+                <details>
+                    <summary>Is HealthTrack free to use?</summary>
+                    <p>Yes. Create a client account and start logging straight away.</p>
+                </details>
+                <details>
+                    <summary>How do I get a trainer?</summary>
+                    <p>Send a request to a trainer from your dashboard, or an admin can assign one to you.</p>
+                </details>
+                <details>
+                    <summary>How do trainer and admin accounts work?</summary>
+                    <p>Trainer and admin accounts are created by an admin. Everyone signs in on the same page.</p>
+                </details>
+                <details>
+                    <summary>Can I take my data with me?</summary>
+                    <p>Yes. Export your records as PDF or CSV at any time, or delete your account from your profile.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="lp-cta lp-reveal">
+            <h2>Ready to start?</h2>
+            <p>Your first log takes less than a minute.</p>
             <div class="lp-actions">
                 <a class="lp-btn lp-btn-primary" asp-controller="Account" asp-action="Register">Start your journal <i class="icon-arrow-right"></i></a>
-                <a class="lp-btn lp-btn-light" asp-controller="Account" asp-action="Login">I already have an account</a>
+                <a class="lp-btn lp-btn-outline" asp-controller="Account" asp-action="Login">Sign in</a>
             </div>
-        </div>
-        <div class="lp-hero-card" aria-hidden="true">
-            <div class="lp-stat"><i class="icon-scale"></i><div><strong>72.4 kg</strong><span>Weight &middot; down 1.8 kg this month</span></div></div>
-            <div class="lp-stat"><i class="icon-dumbbell"></i><div><strong>4 of 5</strong><span>Planned workouts done this week</span></div></div>
-            <div class="lp-stat"><i class="icon-utensils"></i><div><strong>1,920 kcal</strong><span>Logged today across 4 meals</span></div></div>
-            <div class="lp-stat"><i class="icon-calendar-check"></i><div><strong>Thu, 10:30</strong><span>Next session with your trainer</span></div></div>
-        </div>
-    </section>
-
-    <section class="lp-roles" id="roles">
-        <h2>Built around three roles</h2>
-        <p class="lp-sub">Everyone signs in at the same place and lands on the dashboard for their role.</p>
-        <div class="lp-role-grid">
-            <article class="lp-role lp-role-client">
-                <div class="lp-role-icon"><i class="icon-heart-pulse"></i></div>
-                <h3>Client</h3>
-                <p>Keep a personal health journal and follow the plans your trainer sets.</p>
-                <ul>
-                    <li>Log workouts, meals and weight</li>
-                    <li>Track BMI and progress with charts</li>
-                    <li>Follow assigned workout and diet plans</li>
-                    <li>Book consultations and get reminders</li>
-                    <li>Export your data as PDF or CSV</li>
-                </ul>
-                <a class="lp-role-link" asp-controller="Account" asp-action="Register">Create a client account <i class="icon-arrow-right"></i></a>
-            </article>
-            <article class="lp-role lp-role-trainer">
-                <div class="lp-role-icon"><i class="icon-dumbbell"></i></div>
-                <h3>Trainer</h3>
-                <p>Coach assigned clients with plans, sessions and feedback.</p>
-                <ul>
-                    <li>Build workout and diet plans</li>
-                    <li>Publish availability and manage appointments</li>
-                    <li>Review weekly check-ins and give feedback</li>
-                    <li>Accept or decline client requests</li>
-                    <li>See client progress reports</li>
-                </ul>
-                <a class="lp-role-link" asp-controller="Account" asp-action="Login">Trainer sign in <i class="icon-arrow-right"></i></a>
-            </article>
-            <article class="lp-role lp-role-admin">
-                <div class="lp-role-icon"><i class="icon-shield-check"></i></div>
-                <h3>Admin</h3>
-                <p>Run the platform, its people and its security settings.</p>
-                <ul>
-                    <li>Manage clients, trainers and admins</li>
-                    <li>Assign clients to trainers</li>
-                    <li>Send and schedule broadcasts</li>
-                    <li>Activity, engagement and audit reports</li>
-                    <li>Lockout and security settings</li>
-                </ul>
-                <a class="lp-role-link" asp-controller="Account" asp-action="Login">Admin sign in <i class="icon-arrow-right"></i></a>
-            </article>
-        </div>
-    </section>
-
-    <section class="lp-how" id="how">
-        <h2>How it works</h2>
-        <ol class="lp-steps">
-            <li><span>1</span><div><strong>Sign up as a client</strong><p>Add your weight, height and fitness goal.</p></div></li>
-            <li><span>2</span><div><strong>Get matched with a trainer</strong><p>An admin assigns you, or you send a request.</p></div></li>
-            <li><span>3</span><div><strong>Follow your plan</strong><p>Log workouts and meals against the plan each day.</p></div></li>
-            <li><span>4</span><div><strong>See your progress</strong><p>Charts, check-ins and feedback keep you on track.</p></div></li>
-        </ol>
-    </section>
-
-    <section class="lp-cta">
-        <h2>Ready to start?</h2>
-        <div class="lp-actions">
-            <a class="lp-btn lp-btn-primary" asp-controller="Account" asp-action="Register">Start your journal <i class="icon-arrow-right"></i></a>
-            <a class="lp-btn lp-btn-light" asp-controller="Account" asp-action="Login">Sign in</a>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="lp-footer">
+        <a class="ht-wordmark" asp-controller="Home" asp-action="Index"><span class="dot"></span>Health<em>Track</em></a>
+        <nav>
+            <a href="#roles">Roles</a>
+            <a href="#features">Features</a>
+            <a href="#faq">FAQ</a>
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </nav>
         <span>&copy; 2026 HealthTrack</span>
-        <a asp-controller="Home" asp-action="Privacy">Privacy</a>
     </footer>
 </body>
 </html>

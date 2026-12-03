@@ -68,7 +68,7 @@ namespace HealthTrack.Models.Data
             builder.Entity<Notification>().HasOne(n => n.Appointment).WithMany()
                 .HasForeignKey(n => n.AppointmentId).OnDelete(DeleteBehavior.NoAction);
             builder.Entity<Notification>().HasIndex(n => n.AppointmentId).IsUnique()
-                .HasFilter("[AppointmentId] IS NOT NULL");
+                .HasFilter("\"AppointmentId\" IS NOT NULL");
 
             builder.Entity<ClientTrainerAssignment>().HasKey(a => a.ClientId);
             builder.Entity<ClientTrainerAssignment>().HasOne(a => a.Client).WithOne(c => c.TrainerAssignment)
@@ -88,29 +88,29 @@ namespace HealthTrack.Models.Data
             builder.Entity<ConsultationProvider>().HasOne(p => p.Person).WithMany()
                 .HasForeignKey(p => p.PersonId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<ConsultationProvider>().HasIndex(p => p.PersonId)
-                .IsUnique().HasFilter("[PersonId] IS NOT NULL");
+                .IsUnique().HasFilter("\"PersonId\" IS NOT NULL");
             builder.Entity<AvailabilitySlot>().HasOne(s => s.Provider).WithMany(p => p.Slots)
                 .HasForeignKey(s => s.ProviderId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<AvailabilitySlot>().HasIndex(s => new { s.ProviderId, s.StartUtc, s.EndUtc });
             builder.Entity<AvailabilitySlot>().ToTable("AvailabilitySlots", table =>
-                table.HasCheckConstraint("CK_AvailabilitySlots_TimeRange", "[EndUtc] > [StartUtc]"));
+                table.HasCheckConstraint("CK_AvailabilitySlots_TimeRange", "\"EndUtc\" > \"StartUtc\""));
             builder.Entity<Appointment>().HasOne(a => a.Slot).WithMany(s => s.Appointments)
                 .HasForeignKey(a => a.SlotId).OnDelete(DeleteBehavior.Restrict);
             builder.Entity<Appointment>().HasOne(a => a.Client).WithMany()
                 .HasForeignKey(a => a.ClientId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<Appointment>().HasIndex(a => new { a.ClientId, a.Status });
             builder.Entity<Appointment>().HasIndex(a => a.SlotId).IsUnique()
-                .HasFilter("[Status] <> 2");
+                .HasFilter("\"Status\" <> 2");
             builder.Entity<Appointment>().ToTable("Appointments", table =>
-                table.HasCheckConstraint("CK_Appointments_Status", "[Status] IN (0, 1, 2, 3)"));
+                table.HasCheckConstraint("CK_Appointments_Status", "\"Status\" IN (0, 1, 2, 3)"));
 
             // Only one open (Pending or Accepted) reschedule request per appointment.
             builder.Entity<RescheduleRequest>().HasOne(r => r.Appointment).WithMany()
                 .HasForeignKey(r => r.AppointmentId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<RescheduleRequest>().HasIndex(r => r.AppointmentId).IsUnique()
-                .HasFilter("[Status] IN (0, 1)");
+                .HasFilter("\"Status\" IN (0, 1)");
             builder.Entity<RescheduleRequest>().ToTable("RescheduleRequests", table =>
-                table.HasCheckConstraint("CK_RescheduleRequests_Status", "[Status] IN (0, 1, 2, 3, 4)"));
+                table.HasCheckConstraint("CK_RescheduleRequests_Status", "\"Status\" IN (0, 1, 2, 3, 4)"));
 
             builder.Entity<Person>().ToTable("Users");
             builder.Entity<IdentityRole>().ToTable("Roles");
@@ -177,7 +177,7 @@ namespace HealthTrack.Models.Data
                 .HasForeignKey(c => c.ClientId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<WeeklyCheckIn>().HasIndex(c => new { c.ClientId, c.RequestedAtUtc });
             builder.Entity<WeeklyCheckIn>().HasIndex(c => new { c.ClientId, c.TrainerId }).IsUnique()
-                .HasFilter("[RespondedAtUtc] IS NULL");
+                .HasFilter("\"RespondedAtUtc\" IS NULL");
 
             builder.Entity<LoginHistory>().HasOne(l => l.Person).WithMany()
                 .HasForeignKey(l => l.PersonId).OnDelete(DeleteBehavior.Cascade);

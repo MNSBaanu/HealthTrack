@@ -111,13 +111,13 @@ namespace HealthTrack.Migrations
 
                     b.HasIndex("SlotId")
                         .IsUnique()
-                        .HasFilter("[Status] <> 2");
+                        .HasFilter("\"Status\" <> 2");
 
                     b.HasIndex("ClientId", "Status");
 
                     b.ToTable("Appointments", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Appointments_Status", "[Status] IN (0, 1, 2, 3)");
+                            t.HasCheckConstraint("CK_Appointments_Status", "\"Status\" IN (0, 1, 2, 3)");
                         });
                 });
 
@@ -196,7 +196,7 @@ namespace HealthTrack.Migrations
 
                     b.ToTable("AvailabilitySlots", null, t =>
                         {
-                            t.HasCheckConstraint("CK_AvailabilitySlots_TimeRange", "[EndUtc] > [StartUtc]");
+                            t.HasCheckConstraint("CK_AvailabilitySlots_TimeRange", "\"EndUtc\" > \"StartUtc\"");
                         });
                 });
 
@@ -310,7 +310,7 @@ namespace HealthTrack.Migrations
 
                     b.HasIndex("PersonId")
                         .IsUnique()
-                        .HasFilter("[PersonId] IS NOT NULL");
+                        .HasFilter("\"PersonId\" IS NOT NULL");
 
                     b.ToTable("ConsultationProviders");
                 });
@@ -578,7 +578,7 @@ namespace HealthTrack.Migrations
 
                     b.HasIndex("AppointmentId")
                         .IsUnique()
-                        .HasFilter("[AppointmentId] IS NOT NULL");
+                        .HasFilter("\"AppointmentId\" IS NOT NULL");
 
                     b.HasIndex("PersonId");
 
@@ -745,11 +745,11 @@ namespace HealthTrack.Migrations
 
                     b.HasIndex("AppointmentId")
                         .IsUnique()
-                        .HasFilter("[Status] IN (0, 1)");
+                        .HasFilter("\"Status\" IN (0, 1)");
 
                     b.ToTable("RescheduleRequests", null, t =>
                         {
-                            t.HasCheckConstraint("CK_RescheduleRequests_Status", "[Status] IN (0, 1, 2, 3, 4)");
+                            t.HasCheckConstraint("CK_RescheduleRequests_Status", "\"Status\" IN (0, 1, 2, 3, 4)");
                         });
                 });
 
@@ -970,7 +970,7 @@ namespace HealthTrack.Migrations
 
                     b.HasIndex("ClientId", "TrainerId")
                         .IsUnique()
-                        .HasFilter("[RespondedAtUtc] IS NULL");
+                        .HasFilter("\"RespondedAtUtc\" IS NULL");
 
                     b.ToTable("WeeklyCheckIns");
                 });

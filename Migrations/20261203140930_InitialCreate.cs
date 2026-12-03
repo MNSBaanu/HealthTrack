@@ -590,7 +590,7 @@ namespace HealthTrack.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AvailabilitySlots", x => x.Id);
-                    table.CheckConstraint("CK_AvailabilitySlots_TimeRange", "[EndUtc] > [StartUtc]");
+                    table.CheckConstraint("CK_AvailabilitySlots_TimeRange", "\"EndUtc\" > \"StartUtc\"");
                     table.ForeignKey(
                         name: "FK_AvailabilitySlots_ConsultationProviders_ProviderId",
                         column: x => x.ProviderId,
@@ -669,7 +669,7 @@ namespace HealthTrack.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Appointments", x => x.Id);
-                    table.CheckConstraint("CK_Appointments_Status", "[Status] IN (0, 1, 2, 3)");
+                    table.CheckConstraint("CK_Appointments_Status", "\"Status\" IN (0, 1, 2, 3)");
                     table.ForeignKey(
                         name: "FK_Appointments_AvailabilitySlots_SlotId",
                         column: x => x.SlotId,
@@ -821,7 +821,7 @@ namespace HealthTrack.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_RescheduleRequests", x => x.Id);
-                    table.CheckConstraint("CK_RescheduleRequests_Status", "[Status] IN (0, 1, 2, 3, 4)");
+                    table.CheckConstraint("CK_RescheduleRequests_Status", "\"Status\" IN (0, 1, 2, 3, 4)");
                     table.ForeignKey(
                         name: "FK_RescheduleRequests_Appointments_AppointmentId",
                         column: x => x.AppointmentId,
@@ -868,7 +868,7 @@ namespace HealthTrack.Migrations
                 table: "Appointments",
                 column: "SlotId",
                 unique: true,
-                filter: "[Status] <> 2");
+                filter: "\"Status\" <> 2");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AvailabilitySlots_ProviderId_StartUtc_EndUtc",
@@ -885,7 +885,7 @@ namespace HealthTrack.Migrations
                 table: "ConsultationProviders",
                 column: "PersonId",
                 unique: true,
-                filter: "[PersonId] IS NOT NULL");
+                filter: "\"PersonId\" IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_DietPlanMeals_DietPlanId",
@@ -937,7 +937,7 @@ namespace HealthTrack.Migrations
                 table: "Notifications",
                 column: "AppointmentId",
                 unique: true,
-                filter: "[AppointmentId] IS NOT NULL");
+                filter: "\"AppointmentId\" IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Notifications_PersonId",
@@ -949,7 +949,7 @@ namespace HealthTrack.Migrations
                 table: "RescheduleRequests",
                 column: "AppointmentId",
                 unique: true,
-                filter: "[Status] IN (0, 1)");
+                filter: "\"Status\" IN (0, 1)");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RoleClaims_RoleId",
@@ -1035,7 +1035,7 @@ namespace HealthTrack.Migrations
                 table: "WeeklyCheckIns",
                 columns: new[] { "ClientId", "TrainerId" },
                 unique: true,
-                filter: "[RespondedAtUtc] IS NULL");
+                filter: "\"RespondedAtUtc\" IS NULL");
 
             migrationBuilder.CreateIndex(
                 name: "IX_WeeklyCheckIns_TrainerId",
